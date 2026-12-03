@@ -39,6 +39,9 @@ namespace TempViewer
         public Color ColorHot = Color.FromArgb(255, 59, 48);
         public Color ColorLabel = Color.FromArgb(190, 190, 190);
 
+        public bool ShowLabel = true;
+        public string IconFont = "";    // empty = Bahnschrift SemiBold Condensed
+
         public int PollMs = 2000;
         public int CycleMs = 3000;
         public bool PawnIoWarned;
@@ -75,6 +78,8 @@ namespace TempViewer
                     case "colorwarn": c.ColorWarn = Col(v, c.ColorWarn); break;
                     case "colorhot": c.ColorHot = Col(v, c.ColorHot); break;
                     case "colorlabel": c.ColorLabel = Col(v, c.ColorLabel); break;
+                    case "showlabel": c.ShowLabel = !(v == "0" || v.Equals("false", StringComparison.OrdinalIgnoreCase)); break;
+                    case "iconfont": c.IconFont = v; break;
                     case "pollms": c.PollMs = Math.Max(500, (int)F(v, c.PollMs)); break;
                     case "cyclems": c.CycleMs = Math.Max(500, (int)F(v, c.CycleMs)); break;
                     case "pawnio_warned": c.PawnIoWarned = v == "1" || v.Equals("true", StringComparison.OrdinalIgnoreCase); break;
@@ -112,6 +117,11 @@ namespace TempViewer
             sb.AppendLine("colorWarn=" + Hex(ColorWarn));
             sb.AppendLine("colorHot=" + Hex(ColorHot));
             sb.AppendLine("colorLabel=" + Hex(ColorLabel));
+            sb.AppendLine();
+            sb.AppendLine("# Icon style. showLabel=false drops the tiny label so the number fills the icon (label stays in the tooltip).");
+            sb.AppendLine("# iconFont empty = Bahnschrift SemiBold Condensed.");
+            sb.AppendLine("showLabel=" + (ShowLabel ? "true" : "false"));
+            sb.AppendLine("iconFont=" + IconFont);
             sb.AppendLine();
             sb.AppendLine("# Timing in milliseconds.");
             sb.AppendLine("pollMs=" + PollMs);

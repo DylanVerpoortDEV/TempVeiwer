@@ -23,7 +23,7 @@ namespace TempViewer
         private readonly ToolStripMenuItem _autostartItem;
         private readonly Timer _pollTimer = new Timer();
         private readonly Timer _cycleTimer = new Timer();
-        private readonly IconRenderer _renderer = new IconRenderer();
+        private IconRenderer _renderer;
         private readonly SensorReader _sensors;
         private readonly bool _pawnIoOk;
         private readonly double _totalRamGb;
@@ -47,6 +47,7 @@ namespace TempViewer
             _menu.Items.Add("Exit", null, (s, e) => ExitThread());
             _menu.Opening += (s, e) => _autostartItem.Checked = Autostart.IsEnabled();
 
+            _renderer = new IconRenderer(IconRenderer.TraySize(), null, true);
             _tray = new NotifyIcon { ContextMenuStrip = _menu, Text = "TempViewer: starting..." };
             Icon first = _renderer.Render("...", "--", Color.Silver, Color.White);
             _tray.Icon = first;
@@ -98,8 +99,13 @@ namespace TempViewer
                 try { _cfg.WriteDefault(); } catch { }
             }
             _sensors.Resolve(_cfg);
+
+            // Recreate the renderer with the configured style; free the old one only after the new icon is shown.
+            IconRenderer old = _renderer;
+            _renderer = new IconRenderer(IconRenderer.TraySize(), _cfg.IconFont, _cfg.ShowLabel);
             ApplyTimers();
             Poll();
+            old?.Dispose();
         }
 
         private void ApplyTimers()
