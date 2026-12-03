@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      // .NET Framework debugging needs the C# extension and VS Code started "as administrator"
+      // (the app manifest requires elevation).
+      "name": "TempViewer (net48)",
+      "type": "clr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/src/TempViewer/bin/Debug/net48/TempViewer.exe",
+      "cwd": "${workspaceFolder}/src/TempViewer/bin/Debug/net48",
+      "console": "internalConsole",
+      "stopAtEntry": false
+    }
+  ]
+}
